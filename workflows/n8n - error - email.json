@@ -1,0 +1,47 @@
+{
+  "createdAt": "2025-11-02T16:50:26.891Z",
+  "updatedAt": "2025-11-02T16:50:32.000Z",
+  "id": "uO4cknJIRveJgPuK",
+  "name": "n8n - error - email",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [200, 140],
+      "id": "56710506-8cbc-4db2-8ab2-3abbd68e10e2",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "badru.siddique+n8n@gmail.com",
+        "subject": "={{ $json.workflow.name }}",
+        "message": "={{ $json.execution.url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [420, 140],
+      "id": "80d77650-91be-442b-9564-e6b2aeea8e1d",
+      "name": "Gmail",
+      "webhookId": "962a65a8-ad30-4729-a771-b2be0ba77236",
+      "credentials": {
+        "gmailOAuth2": { "id": "LfeZqoq6zf91ETBU", "name": "Gmail account" }
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [[{ "node": "Gmail", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "c03658ad-6d45-4308-b3a5-2c7cc08d4ae1",
+  "triggerCount": 0,
+  "tags": []
+}

@@ -1,0 +1,109 @@
+{
+  "createdAt": "2025-11-02T08:41:42.215Z",
+  "updatedAt": "2025-11-02T16:55:55.000Z",
+  "id": "snmAG5xEMj3z632U",
+  "name": "n8n: Customer Order Support",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": { "item": [{ "mode": "everyMinute" }] },
+        "documentId": {
+          "__rl": true,
+          "value": "1GvK2qopLngnY-2bnTzhusVyHv-XQKVQb-xVFmAgtheQ",
+          "mode": "list",
+          "cachedResultName": "n8n - customer orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GvK2qopLngnY-2bnTzhusVyHv-XQKVQb-xVFmAgtheQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Summary",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GvK2qopLngnY-2bnTzhusVyHv-XQKVQb-xVFmAgtheQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "id": "e0f52cae-1f60-45bf-abf6-49dd2a76e483",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "GUI9Tt8cSWlrH9rh",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4-turbo",
+          "mode": "list",
+          "cachedResultName": "GPT-4-TURBO"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are in charge of client orders. Your job is to take incoming information regarding new orders and give a nice summary that will be emailed to the team. The email should be signed off from \"Customer Success Team\".\n\nHere is the information on client orders.\nOrder Id:{{ $json['Order Id'] }}\nCustomer Name:{{ $json['Customer Name'] }}\nProduct:{{ $json['Product Name'] }}\nQuantity:{{ $json.Quantity }}\nPrice:{{ $json.Price }}\nOrder Date:{{ $json['Order Date'] }}\nStatus:{{ $json.Status }}\n\nPlease output the following parameters also add current time from {{ $now }} in subject:\nEmail Subject: \nEmail Body ",
+              "role": "system"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [220, 0],
+      "id": "1b7a177e-cd16-48c0-9a08-c0db980eff90",
+      "name": "Summary",
+      "credentials": {
+        "openAiApi": { "id": "qIzTx3GZ8asteMsV", "name": "OpenAi account" }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "badru.siddique+n8n@gmail.com",
+        "subject": "={{ $json.message.content['Email Subject'] }}",
+        "emailType": "text",
+        "message": "={{ $json.message.content['Email Body'] }}",
+        "options": { "appendAttribution": false }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [580, 0],
+      "id": "0b87d0e3-65c2-48c8-b9fa-dfa825e853c4",
+      "name": "Send Email",
+      "webhookId": "435bdbad-9b86-4e88-808b-e42d671975d1",
+      "credentials": {
+        "gmailOAuth2": { "id": "LfeZqoq6zf91ETBU", "name": "Gmail account" }
+      }
+    }
+  ],
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [[{ "node": "Summary", "type": "main", "index": 0 }]]
+    },
+    "Summary": {
+      "main": [[{ "node": "Send Email", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "staticData": {
+    "node:Google Sheets Trigger": {
+      "documentId": "1GvK2qopLngnY-2bnTzhusVyHv-XQKVQb-xVFmAgtheQ",
+      "sheetId": 0,
+      "lastRevision": 84,
+      "lastRevisionLink": "https://docs.google.com/spreadsheets/export?id=1GvK2qopLngnY-2bnTzhusVyHv-XQKVQb-xVFmAgtheQ&revision=84&exportFormat=xlsx"
+    }
+  },
+  "meta": { "templateCredsSetupCompleted": true },
+  "pinData": {},
+  "versionId": "0da6dced-a7a9-4710-9c5a-f503381f5e65",
+  "triggerCount": 1,
+  "tags": []
+}

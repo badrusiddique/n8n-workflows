@@ -1,0 +1,177 @@
+{
+  "createdAt": "2025-11-02T15:15:25.539Z",
+  "updatedAt": "2025-11-02T16:23:19.000Z",
+  "id": "IEI6oZx87H3yMwK2",
+  "name": "n8n - nike earnings - chatbot",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": { "options": {} },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [0, 0],
+      "id": "9a6e58df-0194-4ddc-b12f-940f0dd4185b",
+      "name": "When chat message received",
+      "webhookId": "6f016e5d-9bf6-4088-948e-407703dc1241"
+    },
+    {
+      "parameters": {
+        "model": { "__rl": true, "mode": "list", "value": "gpt-4o-mini" },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [140, 200],
+      "id": "8c982f3c-31fe-4bbe-a38c-d53a27d4ad4f",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": { "id": "qIzTx3GZ8asteMsV", "name": "OpenAi account" }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful assistant, use the document information and response like a professional"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [220, 0],
+      "id": "f8a85b40-370a-4142-a7d8-3e2c88c6448c",
+      "name": "Chat Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [280, 200],
+      "id": "d33ba606-9667-4e1e-b79b-cef3a3badee2",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "description": "Call this tool to get information about nike's earnings to answer users question"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+      "typeVersion": 1.1,
+      "position": [520, 200],
+      "id": "633342bb-79c2-43ff-ac8e-3a6fc8903db7",
+      "name": "Answer questions with a vector store"
+    },
+    {
+      "parameters": {
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "n8n-nike-indexes",
+          "mode": "list",
+          "cachedResultName": "n8n-nike-indexes"
+        },
+        "options": { "pineconeNamespace": "n8n-internal" }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.2,
+      "position": [300, 340],
+      "id": "7503057d-cf58-4c9a-8485-3b3f57913fe1",
+      "name": "Pinecone Vector Store",
+      "credentials": {
+        "pineconeApi": {
+          "id": "KCE6ZjFY2Kkfyo83",
+          "name": "PineconeApi account"
+        }
+      }
+    },
+    {
+      "parameters": { "options": {} },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [400, 560],
+      "id": "94f4643f-61f9-4c57-9c05-327b385ef3b6",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": { "id": "qIzTx3GZ8asteMsV", "name": "OpenAi account" }
+      }
+    },
+    {
+      "parameters": {
+        "model": { "__rl": true, "mode": "list", "value": "gpt-4o-mini" },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [660, 420],
+      "id": "7a6dd223-dbc7-41f0-9f4d-cd5eb3e80ec5",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": { "id": "qIzTx3GZ8asteMsV", "name": "OpenAi account" }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [900, 200],
+      "id": "c2dad737-a81f-42d2-bbdd-a82cfa97aa74",
+      "name": "Wikipedia"
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [[{ "node": "Chat Agent", "type": "main", "index": 0 }]]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [{ "node": "Chat Agent", "type": "ai_languageModel", "index": 0 }]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [[{ "node": "Chat Agent", "type": "ai_memory", "index": 0 }]]
+    },
+    "Answer questions with a vector store": {
+      "ai_tool": [[{ "node": "Chat Agent", "type": "ai_tool", "index": 0 }]]
+    },
+    "Pinecone Vector Store": {
+      "ai_vectorStore": [
+        [
+          {
+            "node": "Answer questions with a vector store",
+            "type": "ai_vectorStore",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Answer questions with a vector store",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [[{ "node": "Chat Agent", "type": "ai_tool", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "staticData": null,
+  "meta": { "templateCredsSetupCompleted": true },
+  "pinData": {},
+  "versionId": "ece4940a-3b08-40e2-9097-6f33ec654922",
+  "triggerCount": 0,
+  "tags": []
+}

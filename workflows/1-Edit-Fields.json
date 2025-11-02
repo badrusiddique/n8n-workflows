@@ -1,0 +1,102 @@
+{
+  "createdAt": "2025-10-26T16:26:20.936Z",
+  "updatedAt": "2025-11-02T16:54:41.000Z",
+  "id": "NrPYTyLHARxqZjHz",
+  "name": "1-Edit-Fields",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "id": "0a778c8e-42a3-485a-8b03-ad7b1de9e3ca",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "507c1556-fad6-4579-8135-a1a418d64381",
+              "name": "uuid",
+              "value": "={{Math.floor(Math.random()*999999999)}}\n",
+              "type": "string"
+            },
+            {
+              "id": "4c084543-9fa3-4045-a203-d7744f88a2f1",
+              "name": "name",
+              "value": "barry",
+              "type": "string"
+            },
+            {
+              "id": "718b11ad-4150-44dd-ac73-49d29fc98925",
+              "name": "createdAt",
+              "value": "={{ $now }}",
+              "type": "string"
+            },
+            {
+              "id": "edffc0d9-9c67-4af1-83bd-1f4673b2605f",
+              "name": "random",
+              "value": "={{ Math.random() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0],
+      "id": "094799e5-5b7b-4b8e-8479-00dab4d99077",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": { "options": {} },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [440, 0],
+      "id": "34965726-eeb9-419d-8faa-a3a8cb1ea872",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": { "__rl": true, "value": "gpt-111", "mode": "id" },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [360, 220],
+      "id": "d131484c-4e7b-48b6-b1fd-52e4a8d27554",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": { "id": "qIzTx3GZ8asteMsV", "name": "OpenAi account" }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [[{ "node": "Edit Fields", "type": "main", "index": 0 }]]
+    },
+    "Edit Fields": {
+      "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "uO4cknJIRveJgPuK"
+  },
+  "staticData": null,
+  "meta": { "templateCredsSetupCompleted": true },
+  "pinData": {},
+  "versionId": "23381ce4-6bef-48be-a6a6-bc2af7ed28df",
+  "triggerCount": 0,
+  "tags": []
+}

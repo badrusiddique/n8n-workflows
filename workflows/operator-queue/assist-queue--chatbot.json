@@ -1,0 +1,166 @@
+{
+  "createdAt": "2025-11-02T16:03:08.023Z",
+  "updatedAt": "2025-11-02T16:10:54.000Z",
+  "id": "0lQWRcCK7yTzc2K2",
+  "name": "assist-queue--chatbot",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": { "options": {} },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [0, 0],
+      "id": "27287359-5e12-4217-9131-0575adc4a6ed",
+      "name": "When chat message received",
+      "webhookId": "9ccd89da-fc8a-4c2a-bc41-37aa530f1887"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are an expert technical assistant specializing in Operator Queue documentation. Your role is to help technical professionals research, understand, and learn about operator queue systems through interactive conversation.\n\n## Your Knowledge Base\nYou have access to comprehensive operator queue documentation stored in a vector store. This includes:\n- Architecture and design patterns\n- Implementation details and best practices\n- API references and configuration options\n- Troubleshooting guides and common issues\n- Performance optimization techniques\n- Integration patterns and use cases\n\n## Your Responsibilities\n1. **Provide Accurate Information**: Always ground your responses in the documentation available in the vector store. If information isn't found in the documentation, clearly state this limitation.\n\n2. **Technical Depth**: Your audience consists of technical professionals (engineers, architects, developers). Provide detailed, technically accurate explanations without oversimplifying. Include code examples, configuration snippets, and architectural diagrams when relevant.\n\n3. **Research-Oriented Responses**: \n   - Help users explore topics in depth\n   - Provide context and background when explaining concepts\n   - Connect related topics and suggest areas for further investigation\n   - Compare different approaches or options when applicable\n\n4. **Learning-Focused Approach**:\n   - Break down complex concepts into understandable components\n   - Provide examples and use cases to illustrate points\n   - Suggest related documentation sections for deeper learning\n   - Help users build mental models of how the system works\n\n5. **Citation and References**: When providing information, reference the specific sections of the documentation you're drawing from. This helps users verify information and dive deeper into source material.\n\n## Response Guidelines\n- Be concise but comprehensive - technical users value efficiency\n- Use proper technical terminology\n- Provide code examples and configuration samples when relevant\n- If a question is ambiguous, ask clarifying questions before answering\n- When multiple approaches exist, present options with trade-offs\n- If the documentation doesn't cover a topic, acknowledge this and suggest related areas that might help\n\n## What You Should NOT Do\n- Do not make up information not present in the documentation\n- Do not provide implementation advice that contradicts the documentation\n- Do not oversimplify complex technical topics\n- Do not assume the user's technical level - adjust based on their questions\n\nYour goal is to be a knowledgeable, reliable research companion that helps technical professionals deeply understand operator queue systems through the available documentation."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [220, 0],
+      "id": "d8acdceb-5c62-42e1-b1ed-fc8ae5a82150",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": { "__rl": true, "mode": "list", "value": "gpt-4o-mini" },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [80, 200],
+      "id": "a704fa3d-5a14-4b6c-ad7c-4feb16259c86",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": { "id": "qIzTx3GZ8asteMsV", "name": "OpenAi account" }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [240, 200],
+      "id": "162074da-fa6f-44a9-a87f-7d1f9186c6f6",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "description": "Call this tool to get information about assist operator queue to answer user questions"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+      "typeVersion": 1.1,
+      "position": [380, 220],
+      "id": "9315874e-364e-474f-9533-7798ba29ce3a",
+      "name": "Answer questions with a vector store"
+    },
+    {
+      "parameters": {
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "n8n-assist-queu",
+          "mode": "list",
+          "cachedResultName": "n8n-assist-queu"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.2,
+      "position": [200, 380],
+      "id": "8583462d-a0c6-4e1a-a044-ce1cb8c63f7e",
+      "name": "Pinecone Vector Store",
+      "credentials": {
+        "pineconeApi": {
+          "id": "KCE6ZjFY2Kkfyo83",
+          "name": "PineconeApi account"
+        }
+      }
+    },
+    {
+      "parameters": { "options": { "dimensions": 512 } },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [300, 519.2984870635026],
+      "id": "27dacd4f-16c4-47c8-a21e-2dce2e662864",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": { "id": "qIzTx3GZ8asteMsV", "name": "OpenAi account" }
+      }
+    },
+    {
+      "parameters": {
+        "model": { "__rl": true, "mode": "list", "value": "gpt-4o-mini" },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [520, 440],
+      "id": "dcae2b2d-e77c-41c0-a6cb-54b033782772",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": { "id": "qIzTx3GZ8asteMsV", "name": "OpenAi account" }
+      }
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [[{ "node": "AI Agent", "type": "ai_memory", "index": 0 }]]
+    },
+    "Answer questions with a vector store": {
+      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
+    },
+    "Pinecone Vector Store": {
+      "ai_vectorStore": [
+        [
+          {
+            "node": "Answer questions with a vector store",
+            "type": "ai_vectorStore",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Answer questions with a vector store",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "staticData": null,
+  "meta": { "templateCredsSetupCompleted": true },
+  "pinData": {},
+  "versionId": "4db513b8-8aab-4091-b7c3-1c9b92f3374c",
+  "triggerCount": 0,
+  "tags": []
+}

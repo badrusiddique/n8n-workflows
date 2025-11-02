@@ -1,0 +1,136 @@
+{
+  "createdAt": "2025-11-02T14:35:30.533Z",
+  "updatedAt": "2025-11-02T15:14:22.000Z",
+  "id": "Pn8HhL1RlRIw4Z9T",
+  "name": "n8n - chatbot - nike earnings - loader",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "n8n-nike-indexes",
+          "mode": "list",
+          "cachedResultName": "n8n-nike-indexes"
+        },
+        "options": { "pineconeNamespace": "n8n-internal" }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.2,
+      "position": [440, 0],
+      "id": "35504892-33b1-4dfb-84c9-f2fa2fe10d23",
+      "name": "Pinecone Vector Store",
+      "credentials": {
+        "pineconeApi": {
+          "id": "KCE6ZjFY2Kkfyo83",
+          "name": "PineconeApi account"
+        }
+      }
+    },
+    {
+      "parameters": { "dataType": "binary", "options": {} },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [680, 220],
+      "id": "c71bf4f5-a7ef-4067-86c9-2e9d097aa06b",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": { "options": {} },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [700, 440],
+      "id": "cfd1a9ae-22ad-4e70-926f-605e2bcef9ee",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": { "options": {} },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [440, 220],
+      "id": "69fbdc41-2820-4b62-9e57-ac4c9d24de94",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": { "id": "qIzTx3GZ8asteMsV", "name": "OpenAi account" }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "id": "9eb968c8-7a09-4765-a730-1f30b42bde72",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "16jzQ9LBx5jgQVJoqJYDEf_yTgQurKmkR",
+          "mode": "list",
+          "cachedResultName": "FY24-Q4-Combined-NIKE-Press-Release-Schedules-FINAL.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/16jzQ9LBx5jgQVJoqJYDEf_yTgQurKmkR/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [220, 0],
+      "id": "cc2bae61-2350-4c3a-b00c-a7c1efa25f00",
+      "name": "`Download PDF",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "os64WrbYaBAZKNHr",
+          "name": "Google Drive account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Default Data Loader": {
+      "ai_document": [
+        [{ "node": "Pinecone Vector Store", "type": "ai_document", "index": 0 }]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger": {
+      "main": [[{ "node": "`Download PDF", "type": "main", "index": 0 }]]
+    },
+    "`Download PDF": {
+      "main": [
+        [{ "node": "Pinecone Vector Store", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "staticData": null,
+  "meta": { "templateCredsSetupCompleted": true },
+  "pinData": {},
+  "versionId": "d5fbeb5b-da2b-4dd9-9dd6-d272d9c8bf6b",
+  "triggerCount": 0,
+  "tags": []
+}

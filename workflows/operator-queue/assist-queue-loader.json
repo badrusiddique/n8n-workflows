@@ -1,0 +1,276 @@
+{
+  "createdAt": "2025-11-02T15:38:34.508Z",
+  "updatedAt": "2025-11-02T16:15:46.000Z",
+  "id": "3Pdij4tNFthioNnW",
+  "name": "assist-queue-loader",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": { "item": [{ "mode": "everyMinute" }] },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "17axIb4_vgC8YVE1jWwKoQDfEtIn1pI81",
+          "mode": "list",
+          "cachedResultName": "n8n",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/17axIb4_vgC8YVE1jWwKoQDfEtIn1pI81"
+        },
+        "event": "fileCreated",
+        "options": { "fileType": "all" }
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [-500, 0],
+      "id": "4bd872c2-7422-4193-a6e0-c33a3434e7d1",
+      "name": "Google Drive Trigger",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "os64WrbYaBAZKNHr",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "n8n-assist-queu",
+          "mode": "list",
+          "cachedResultName": "n8n-assist-queu"
+        },
+        "options": { "clearNamespace": false }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.2,
+      "position": [0, 0],
+      "id": "05569583-8de7-4733-8379-10cccab4417b",
+      "name": "Pinecone Vector Store",
+      "credentials": {
+        "pineconeApi": {
+          "id": "KCE6ZjFY2Kkfyo83",
+          "name": "PineconeApi account"
+        }
+      }
+    },
+    {
+      "parameters": { "options": { "dimensions": 512 } },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [-240, 220],
+      "id": "d38ab5b0-f926-4243-a8b1-bdb6a97864ba",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": { "id": "qIzTx3GZ8asteMsV", "name": "OpenAi account" }
+      }
+    },
+    {
+      "parameters": { "dataType": "binary", "options": {} },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [20, 220],
+      "id": "562c96e6-5a3c-4ebe-8103-da761817cb1e",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": { "options": {} },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [120, 440],
+      "id": "3b370619-ab0b-4df7-bb12-e8471a0a189d",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": { "__rl": true, "value": "={{ $json.id }}", "mode": "id" },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [-280, 0],
+      "id": "4b8d02b9-257b-4194-8806-0804bfc34793",
+      "name": "Google Drive",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "os64WrbYaBAZKNHr",
+          "name": "Google Drive account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Google Drive Trigger": {
+      "main": [[{ "node": "Google Drive", "type": "main", "index": 0 }]]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [{ "node": "Pinecone Vector Store", "type": "ai_document", "index": 0 }]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive": {
+      "main": [
+        [{ "node": "Pinecone Vector Store", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "staticData": {
+    "node:Google Drive Trigger": { "lastTimeChecked": "2025-11-02T16:13:27Z" }
+  },
+  "meta": { "templateCredsSetupCompleted": true },
+  "pinData": {
+    "Google Drive Trigger": [
+      {
+        "json": {
+          "parents": ["17axIb4_vgC8YVE1jWwKoQDfEtIn1pI81"],
+          "lastModifyingUser": {
+            "displayName": "Badru Siddique",
+            "kind": "drive#user",
+            "me": true,
+            "permissionId": "04551800774983545032",
+            "emailAddress": "badru.siddique@gmail.com",
+            "photoLink": "https://lh3.googleusercontent.com/a/ACg8ocJzuTjj166Q8XPOIznRc9Kb3IQsL1TvKhayJmwbNvc6-aOw5wsV=s64"
+          },
+          "owners": [
+            {
+              "displayName": "Badru Siddique",
+              "kind": "drive#user",
+              "me": true,
+              "permissionId": "04551800774983545032",
+              "emailAddress": "badru.siddique@gmail.com",
+              "photoLink": "https://lh3.googleusercontent.com/a/ACg8ocJzuTjj166Q8XPOIznRc9Kb3IQsL1TvKhayJmwbNvc6-aOw5wsV=s64"
+            }
+          ],
+          "permissions": [
+            {
+              "kind": "drive#permission",
+              "id": "04551800774983545032",
+              "type": "user",
+              "emailAddress": "badru.siddique@gmail.com",
+              "role": "owner",
+              "displayName": "Badru Siddique",
+              "photoLink": "https://lh3.googleusercontent.com/a/ACg8ocJzuTjj166Q8XPOIznRc9Kb3IQsL1TvKhayJmwbNvc6-aOw5wsV=s64",
+              "deleted": false,
+              "pendingOwner": false
+            }
+          ],
+          "spaces": ["drive"],
+          "capabilities": {
+            "canAcceptOwnership": false,
+            "canAddChildren": false,
+            "canAddMyDriveParent": false,
+            "canChangeCopyRequiresWriterPermission": true,
+            "canChangeItemDownloadRestriction": true,
+            "canChangeSecurityUpdateEnabled": false,
+            "canChangeViewersCanCopyContent": true,
+            "canComment": true,
+            "canCopy": true,
+            "canDelete": true,
+            "canDisableInheritedPermissions": false,
+            "canDownload": true,
+            "canEdit": true,
+            "canEnableInheritedPermissions": true,
+            "canListChildren": false,
+            "canModifyContent": true,
+            "canModifyContentRestriction": true,
+            "canModifyEditorContentRestriction": true,
+            "canModifyOwnerContentRestriction": true,
+            "canModifyLabels": false,
+            "canMoveChildrenWithinDrive": false,
+            "canMoveItemIntoTeamDrive": true,
+            "canMoveItemOutOfDrive": true,
+            "canMoveItemWithinDrive": true,
+            "canReadLabels": false,
+            "canReadRevisions": true,
+            "canRemoveChildren": false,
+            "canRemoveContentRestriction": false,
+            "canRemoveMyDriveParent": true,
+            "canRename": true,
+            "canShare": true,
+            "canTrash": true,
+            "canUntrash": true
+          },
+          "permissionIds": ["04551800774983545032"],
+          "linkShareMetadata": {
+            "securityUpdateEligible": false,
+            "securityUpdateEnabled": true
+          },
+          "downloadRestrictions": {
+            "itemDownloadRestriction": {
+              "restrictedForReaders": false,
+              "restrictedForWriters": false
+            },
+            "effectiveDownloadRestrictionWithContext": {
+              "restrictedForReaders": false,
+              "restrictedForWriters": false
+            }
+          },
+          "kind": "drive#file",
+          "id": "1BEuuEN9YBmK5W9MRFUa15TjqWtodbD2_",
+          "name": "DEVIN - Operator Queue.docx",
+          "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "starred": false,
+          "trashed": false,
+          "explicitlyTrashed": false,
+          "version": "4",
+          "webContentLink": "https://drive.google.com/uc?id=1BEuuEN9YBmK5W9MRFUa15TjqWtodbD2_&export=download",
+          "webViewLink": "https://docs.google.com/document/d/1BEuuEN9YBmK5W9MRFUa15TjqWtodbD2_/edit?usp=drivesdk&ouid=117512105570008849925&rtpof=true&sd=true",
+          "iconLink": "https://drive-thirdparty.googleusercontent.com/16/type/application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "hasThumbnail": true,
+          "thumbnailLink": "https://lh3.googleusercontent.com/drive-storage/AJQWtBM6cc5QJ6BIlyeKalY6j-PbwY72_niprsVH2x9aHrkQrPW6WxYo1S4TsrNiBjAKSJvDZ9aEWRkP8sdPGGKb2HQ2_qp1S2n37SnqDqu4dFXH7EY=s220",
+          "thumbnailVersion": "1",
+          "viewedByMe": true,
+          "viewedByMeTime": "2025-11-02T15:38:13.988Z",
+          "createdTime": "2025-11-02T15:38:13.988Z",
+          "modifiedTime": "2025-11-02T15:38:04.000Z",
+          "modifiedByMeTime": "2025-11-02T15:38:04.000Z",
+          "modifiedByMe": true,
+          "shared": false,
+          "ownedByMe": true,
+          "viewersCanCopyContent": true,
+          "copyRequiresWriterPermission": false,
+          "writersCanShare": true,
+          "originalFilename": "DEVIN - Operator Queue.docx",
+          "fullFileExtension": "docx",
+          "fileExtension": "docx",
+          "md5Checksum": "0376eea2180ba264082d7f8406bfe77a",
+          "sha1Checksum": "dfaea457d5b3b12550613de0433b137476008e80",
+          "sha256Checksum": "6fcd726715f25a0fbb00b59698ddb5720dd592ac6ffbc579703af610a93ec92c",
+          "size": "81057",
+          "quotaBytesUsed": "81057",
+          "headRevisionId": "0B4BBXECCbPi-cWttTFlEY1cxY3pHa21PUnJMQVMyb3ZDYjZnPQ",
+          "isAppAuthorized": false,
+          "inheritedPermissionsDisabled": false
+        }
+      }
+    ]
+  },
+  "versionId": "cffd5131-971d-41e6-96f7-931f90b425da",
+  "triggerCount": 1,
+  "tags": []
+}

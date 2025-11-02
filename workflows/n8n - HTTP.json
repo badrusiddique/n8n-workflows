@@ -1,0 +1,82 @@
+{
+  "createdAt": "2025-11-02T16:33:20.542Z",
+  "updatedAt": "2025-11-02T16:40:39.000Z",
+  "id": "BjXQ2KRnnpPnEnGc",
+  "name": "n8n - HTTP",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 220],
+      "id": "352b7528-10c5-49cc-8aa8-9cd8149512cb",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://dummyjson.com/products",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [{ "name": "limit", "value": "50" }]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [220, 0],
+      "id": "d9c91c51-4940-4f7d-8610-bbf5a82b5497",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://dummyjson.com/products/add",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [{ "name": "title", "value": "BMW Pencil" }]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [220, 220],
+      "id": "33525606-723f-4461-a7f7-bc2dfefca409",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "url": "=https://dummyjson.com/products/1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 220],
+      "id": "61ff1025-a0bb-4e4a-b7e3-7308136ed53f",
+      "name": "HTTP Request2"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [[{ "node": "HTTP Request1", "type": "main", "index": 0 }]]
+    },
+    "HTTP Request": { "main": [[]] },
+    "HTTP Request1": {
+      "main": [[{ "node": "HTTP Request2", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "03ffcf5d-c70c-4539-977c-aaf85157f31b",
+  "triggerCount": 0,
+  "tags": []
+}
